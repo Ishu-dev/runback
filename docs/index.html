@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runback: turn a run into a video</title>
+<meta name="description" content="Drop in the GPX file from a run and get a vertical 3D video of it. Everything happens in your browser.">
+<meta property="og:image" content="https://ishu-dev.github.io/runback/card.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23c9412c'/><path d='M9 32C9 14 14 9 32 9M20 32c0-8 4-12 12-12' fill='none' stroke='white' stroke-width='2'/></svg>">
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<main>
+  <div id="stage"><canvas id="view" aria-label="Preview of the video"></canvas><input id="seek" type="range" min="0" max="1" step="0.001" value="0" aria-label="Position in the video"></div>
+  <section>
+    <h1>Runback</h1>
+    <p class="lead">Drop in the file from a run. Get a 3D video of it, sized for a reel.</p>
+    <label id="drop"><b>Choose a GPX or TCX file</b><span id="what">Showing a sample: real Kodaikanal roads, invented runner</span><input id="file" type="file" accept=".gpx,.tcx,application/gpx+xml"></label>
+    <label class="f">Title<input id="title" maxlength="40"></label>
+    <fieldset class="f"><legend>Track</legend><div id="colours"></div></fieldset>
+    <div class="two"><label class="f">Shape<select id="shape"><option value="1080x1920">Reel, 9:16</option><option value="1080x1350">Post, 4:5</option></select></label>
+    <label class="f">Length<select id="long"><option value="10">10 seconds</option><option value="15" selected>15 seconds</option><option value="25">25 seconds</option></select></label></div>
+    <button id="make">Make the video</button><p id="note" role="status"></p>
+    <details><summary>Where do I get the file?</summary><p>On the Strava website, open the run, press the three dots and pick <b>Export GPX</b>. Garmin Connect has the same under the gear icon.</p></details>
+    <p class="fine">Your run stays on this device. The start and end of the route show where you live if you run from home, so check before you post. Sample roads © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <a href="https://github.com/Ishu-dev/runback">Code</a></p>
+  </section>
+</main>
+<script type="module" src="app.js"></script></body></html>
